@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NTU Security Audit Logs</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f1f5f9;
+            margin: 0;
+            color: #1e293b;
+        }
+
+        header {
+            background-color: #172554;
+            color: white;
+            padding: 25px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        .card {
+            background-color: white;
+            padding: 25px;
+            border-radius: 10px;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background-color: #e2e8f0;
+        }
+
+        .success {
+            color: green;
+            font-weight: bold;
+        }
+
+        .denied, .failed {
+            color: red;
+            font-weight: bold;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>NTU Security Testing Simulator</h1>
+    <p>Access Audit Logs</p>
+</header>
+
+<div class="container">
+
+    <div class="card">
+        <h2>Security Event Records</h2>
+
+        {% if logs %}
+
+        <table>
+            <tr>
+                <th>Timestamp</th>
+                <th>User</th>
+                <th>Role</th>
+                <th>Event</th>
+                <th>Details</th>
+                <th>Outcome</th>
+            </tr>
+
+            {% for log in logs %}
+            <tr>
+                <td>{{ log.timestamp }}</td>
+                <td>{{ log.user }}</td>
+                <td>{{ log.role }}</td>
+                <td>{{ log.event }}</td>
+                <td>{{ log.details }}</td>
+                <td class="{{ log.outcome|lower }}">{{ log.outcome }}</td>
+            </tr>
+            {% endfor %}
+
+        </table>
+
+        {% else %}
+
+        <p>No security events have been recorded yet.</p>
+
+        {% endif %}
+
+        <a href="/">Back to Dashboard</a>
+    </div>
+
+</div>
+
+</body>
+</html>

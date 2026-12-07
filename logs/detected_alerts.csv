@@ -1,0 +1,6 @@
+id,severity,alert,username,source_ip,details,status,response_note
+ALERT-001,High,Repeated Failed Login Attempts,student2,192.0.2.11,5 failed login attempts,Open,
+ALERT-002,High,Successful Login After Repeated Failures,student2,192.0.2.11,Successful login following 5 failed attempts,Open,
+ALERT-003,Medium,Unusual-Hour Login,student3,192.0.2.12,Successful login outside normal hours,Open,
+ALERT-004,Medium,Unauthorized Access Attempt,student1,192.0.2.10,Attempted to access HR Records,Open,
+ALERT-005,Medium,Unauthorized Access Attempt,unknown,198.51.100.15,Attempted to access Admin Panel,Open,

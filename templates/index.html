@@ -1,0 +1,129 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NTU Security Testing Simulator</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f1f5f9;
+            margin: 0;
+            color: #1e293b;
+        }
+
+        header {
+            background-color: #172554;
+            color: white;
+            padding: 25px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        .card {
+            background-color: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+        }
+
+        input, button {
+            padding: 10px;
+            margin: 5px 0;
+        }
+
+        button {
+            background-color: #1e40af;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        a {
+            display: inline-block;
+            margin: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>NTU Security Testing Simulator</h1>
+</header>
+
+<div class="container">
+
+    {% if not user %}
+
+    <div class="card">
+        <h2>Login</h2>
+
+        <form action="/login" method="POST">
+            <input type="text" name="username" placeholder="Username" required>
+            <br>
+            <input type="password" name="password" placeholder="Password" required>
+            <br>
+            <button type="submit">Login</button>
+        </form>
+
+        <h3>Test Accounts</h3>
+        <p>Student: student1 / student123</p>
+        <p>Faculty: faculty1 / faculty123</p>
+        <p>Registrar/HR Staff: registrar1 / registrar123</p>
+        <p>SOC/System Analyst: soc1 / soc123</p>
+    </div>
+
+    {% else %}
+
+    <div class="card">
+        <h2>Welcome, {{ user }}</h2>
+        <p>Role: {{ session.role }}</p>
+        <a href="/logout">Logout</a>
+
+        {% if session.role == "SOC/System Analyst" %}
+        <a href="/audit-logs">View Access Audit Logs</a>
+        {% endif %}
+    </div>
+
+    <div class="card">
+        <h2>Restricted Resources</h2>
+
+        <p>Student Records</p>
+        <a href="/student-records">Open Student Records</a>
+
+        <p>HR Records</p>
+        <a href="/hr-records">Open HR Records</a>
+    </div>
+
+    <div class="card">
+        <h2>Security Demonstrations</h2>
+        <a href="/siem">SIEM Dashboard</a>
+        <a href="/vulnerability">Vulnerability Scanner</a>
+        <a href="/disaster-recovery">Backup and Disaster Recovery</a>
+    </div>
+
+    {% if session.role == "Registrar/HR Staff" %}
+    <div class="card">
+        <h2>Privilege Management</h2>
+        <p>Revoke student access to student records.</p>
+
+        <form action="/revoke-student-access" method="POST">
+            <button type="submit">Revoke Student Access</button>
+        </form>
+    </div>
+    {% endif %}
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>

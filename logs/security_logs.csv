@@ -1,0 +1,18 @@
+
+timestamp,username,role,source_ip,event_type,resource,outcome
+2026-12-06 09:00:00,student1,Student,192.0.2.10,LOGIN,Dashboard,Success
+2026-12-06 09:05:00,student2,Student,192.0.2.11,LOGIN,Dashboard,Failed
+2026-12-06 09:05:30,student2,Student,192.0.2.11,LOGIN,Dashboard,Failed
+2026-12-06 09:06:00,student2,Student,192.0.2.11,LOGIN,Dashboard,Failed
+2026-12-06 09:06:30,student2,Student,192.0.2.11,LOGIN,Dashboard,Failed
+2026-12-06 09:07:00,student2,Student,192.0.2.11,LOGIN,Dashboard,Failed
+2026-12-06 09:10:00,student1,Student,192.0.2.10,ACCESS,HR Records,Denied
+2026-12-06 09:15:00,hr1,HR Personnel,192.0.2.20,LOGIN,Dashboard,Success
+2026-12-06 09:20:00,hr1,HR Personnel,192.0.2.20,ACCESS,HR Records,Success
+2026-12-06 09:25:00,registrar1,Registrar,192.0.2.30,LOGIN,Dashboard,Success
+2026-12-06 09:30:00,registrar1,Registrar,192.0.2.30,ACCESS,Student Records,Success
+2026-12-06 09:35:00,unknown,Unknown,198.51.100.15,ACCESS,Admin Panel,Denied
+2026-12-06 09:40:00,unknown,Unknown,198.51.100.15,LOGIN,Dashboard,Failed
+2026-12-06 09:45:00,admin1,Administrator,192.0.2.40,ACCESS,Backup Storage,Success
+2026-12-06 09:08:00,student2,Student,192.0.2.11,LOGIN,Dashboard,Success
+2026-12-06 23:30:00,student3,Student,192.0.2.12,LOGIN,Dashboard,Success

@@ -1,0 +1,283 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Disaster Recovery</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+            margin: 0;
+            padding: 25px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        h1, h2 {
+            color: #263445;
+        }
+
+        .card-container {
+            display: flex;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            flex: 1;
+            box-shadow: 0 2px 5px #ccc;
+        }
+
+        form {
+            margin: 10px 0;
+        }
+
+        input {
+            padding: 10px;
+            margin: 5px;
+        }
+
+        button {
+            background-color: #2563eb;
+            color: white;
+            padding: 11px 16px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #1d4ed8;
+        }
+
+        .danger {
+            background-color: #dc2626;
+        }
+
+        .success {
+            background-color: #15803d;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            margin-top: 15px;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background-color: #263445;
+            color: white;
+        }
+
+        .message {
+            background: white;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+
+        .verified, .met {
+            color: green;
+            font-weight: bold;
+        }
+
+        .failed, .exceeded {
+            color: red;
+            font-weight: bold;
+        }
+
+        .pending {
+            color: #b45309;
+            font-weight: bold;
+        }
+
+        .target {
+            background: #eaf1ff;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Backup and Disaster Recovery</h1>
+
+    <p>SQLite Dummy Database Backup and Restoration Demonstration</p>
+
+    {% if message %}
+    <div class="message">
+        {{ message }}
+    </div>
+    {% endif %}
+
+    <div class="card-container">
+
+        <div class="card">
+            <h3>Database Status</h3>
+            <p>SQLite database initialized</p>
+        </div>
+
+        <div class="card">
+            <h3>Backup Status</h3>
+
+            {% if backup_exists %}
+                <p style="color: green;">Backup Available</p>
+            {% else %}
+                <p style="color: red;">No Backup Available</p>
+            {% endif %}
+        </div>
+
+        <div class="card">
+            <h3>Student Records</h3>
+            <h2>{{ students|length }}</h2>
+        </div>
+
+    </div>
+
+    <h2>Proposed Recovery Objectives</h2>
+
+    <div class="target">
+        <p><strong>Student Records Database</strong></p>
+        <p>Recovery Time Objective (RTO): 2 hours</p>
+        <p>Recovery Point Objective (RPO): 4 hours</p>
+        <p>These are proposed targets for the NTU case study.</p>
+    </div>
+
+    <h2>Add Dummy Student Record</h2>
+
+    <form action="/disaster-recovery/add" method="POST">
+        <input type="text" name="student_name" placeholder="Student Name" required>
+        <input type="text" name="course" placeholder="Course" required>
+        <button type="submit">Add Record</button>
+    </form>
+
+    <h2>Database Operations</h2>
+
+    <form action="/disaster-recovery/backup" method="POST">
+        <button type="submit" class="success">Create Database Backup</button>
+    </form>
+
+    <form action="/disaster-recovery/simulate-loss" method="POST"
+          onsubmit="return confirm('This will delete all dummy student records. Continue?');">
+        <button type="submit" class="danger">Simulate Data Loss</button>
+    </form>
+
+    <form action="/disaster-recovery/restore" method="POST">
+        <button type="submit">Restore Database from Backup</button>
+    </form>
+
+    <h2>Current Student Records</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Student Name</th>
+                <th>Course</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for student in students %}
+            <tr>
+                <td>{{ student.id }}</td>
+                <td>{{ student.student_name }}</td>
+                <td>{{ student.course }}</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="3">No student records available.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <h2>Recovery History and Evaluation</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Recovery Date</th>
+                <th>Recovery Time (seconds)</th>
+                <th>Restored Records</th>
+                <th>Data Integrity</th>
+                <th>RTO Evaluation</th>
+                <th>RPO Elapsed (seconds)</th>
+                <th>RPO Evaluation</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for record in recovery_history %}
+            <tr>
+                <td>{{ record.date }}</td>
+                <td>{{ record.recovery_time }}</td>
+                <td>{{ record.restored_records }}</td>
+
+                <td>
+                    {% if record.integrity == "Verified" %}
+                        <span class="verified">Verified</span>
+                    {% else %}
+                        <span class="failed">Failed</span>
+                    {% endif %}
+                </td>
+
+                <td>
+                    {% if record.rto_status == "Met" %}
+                        <span class="met">Met</span>
+                    {% else %}
+                        <span class="exceeded">Exceeded</span>
+                    {% endif %}
+                </td>
+
+                <td>
+                    {% if record.rpo_elapsed is not none %}
+                        {{ record.rpo_elapsed }}
+                    {% else %}
+                        Not measured
+                    {% endif %}
+                </td>
+
+                <td>
+                    {% if record.rpo_status == "Met" %}
+                        <span class="met">Met</span>
+                    {% elif record.rpo_status == "Exceeded" %}
+                        <span class="exceeded">Exceeded</span>
+                    {% else %}
+                        <span class="pending">Not Measured</span>
+                    {% endif %}
+                </td>
+            </tr>
+
+            {% else %}
+            <tr>
+                <td colspan="7">No recovery operations performed yet.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <p><a href="/">Back to Main Dashboard</a></p>
+
+</div>
+
+</body>
+</html>
